@@ -4,7 +4,8 @@
     "name": "rosepine"
   },
   "session": {
-    "permissions": "prompt"
+    "permissions": "prompt",
+    "sidebar": "hide"
   },
 }
 
