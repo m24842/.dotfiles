@@ -84,6 +84,7 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 -- Setup lazy.nvim
+vim.env.SNACKS_KITTY = "true"
 require("lazy").setup({
     spec = {
         {
