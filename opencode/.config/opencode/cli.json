@@ -3,6 +3,9 @@
   "theme": {
     "name": "rosepine"
   },
+  "plugins": [
+
+  ],
   "session": {
     "permissions": "prompt",
     "sidebar": "hide",

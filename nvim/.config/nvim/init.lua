@@ -188,6 +188,26 @@ require("lazy").setup({
                             hidden = true,
                             ignored = true,
                         },
+                        lsp_symbols = {
+                            filter = {
+                                systemverilog = {
+                                    "Class",
+                                    "Constructor",
+                                    "Enum",
+                                    "Field",
+                                    "Function",
+                                    "Interface",
+                                    "Method",
+                                    "Module",
+                                    "Namespace",
+                                    "Package",
+                                    "Property",
+                                    "Struct",
+                                    "Trait",
+                                    "Variable",
+                                },
+                            },
+                        },
                     }
                 },
                 image = { enabled = true, backend = "kitty" },
@@ -227,35 +247,36 @@ require("lazy").setup({
         {
             "nvim-treesitter/nvim-treesitter",
             branch = "main",
+            lazy = false,
             build = ":TSUpdate",
             config = function()
-                require("nvim-treesitter").setup({
-                    prefer_git = true,
-                    ensure_installed = {
-                        "bash",
-                        "c",
-                        "cpp",
-                        "css",
-                        "dockerfile",
-                        "go",
-                        "html",
-                        "javascript",
-                        "json",
-                        "lua",
-                        "markdown",
-                        "python",
-                        "rust",
-                        "sql",
-                        "toml",
-                        "typescript",
-                        "verilog",
-                        "vim",
-                    },
-                    sync_install = false,
-                    auto_install = true,
-                    highlight = {
-                        enable = true,
-                    },
+                require("nvim-treesitter").setup()
+
+                require("nvim-treesitter").install({
+                    "bash",
+                    "c",
+                    "cpp",
+                    "css",
+                    "dockerfile",
+                    "go",
+                    "html",
+                    "javascript",
+                    "json",
+                    "lua",
+                    "markdown",
+                    "python",
+                    "rust",
+                    "sql",
+                    "toml",
+                    "typescript",
+                    "systemverilog",
+                    "vim",
+                })
+
+                vim.api.nvim_create_autocmd("FileType", {
+                    callback = function()
+                        pcall(vim.treesitter.start)
+                    end,
                 })
             end,
         },
@@ -348,17 +369,27 @@ require("lazy").setup({
                     }
                 })
 
-                vim.lsp.config("verible", {
-                    root_markers = { ".git" },
-                    cmd = { "verible-verilog-ls" },
-                })
-
                 vim.lsp.config("lua_ls", {})
                 vim.lsp.config("ts_ls", {})
                 vim.lsp.config("clangd", {})
+                vim.lsp.config("slang_server", {})
 
                 require("mason-lspconfig").setup({
-                    ensure_installed = { "lua_ls", "basedpyright", "ts_ls", "clangd", "verible" },
+                    ensure_installed = {
+                        "lua_ls",
+                        "basedpyright",
+                        "ts_ls",
+                        "clangd",
+                        "slang_server",
+                    },
+                })
+
+                vim.lsp.enable({
+                    "lua_ls",
+                    "basedpyright",
+                    "ts_ls",
+                    "clangd",
+                    "slang_server",
                 })
             end
         },
@@ -480,6 +511,9 @@ require("lazy").setup({
                 { "<c-l>", "<cmd><C-U>TmuxNavigateRight<cr>" },
                 { "<c-\\>", "<cmd><C-U>TmuxNavigatePrevious<cr>" },
             },
+        },
+        {
+            "hudson-trading/slang-server.nvim",
         },
     },
     checker = { enabled = true },
