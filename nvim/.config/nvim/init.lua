@@ -5,7 +5,7 @@ vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
 vim.opt.shiftround = true
 vim.opt.autoindent = true
--- vim.opt.smartindent = true
+vim.opt.scrolloff = 8
 vim.opt.clipboard = "unnamedplus"
 vim.g.clipboard = "osc52"
 vim.opt.foldlevel = 99
@@ -196,13 +196,26 @@ require("lazy").setup({
                 words = { enabled = true },
             },
             keys = {
+                -- Workspace navigation
                 { "<D-/>", function() Snacks.explorer() end, desc = "File Explorer" },
+                { "<leader><space>", function() Snacks.picker.smart() end, desc = "Smart Search" },
+                { "<leader>fp", function() Snacks.picker.projects() end, desc = "Projects" },
                 { "<leader>ff", function() Snacks.picker.files() end, desc = "Find Files" },
-                { "<leader>fg", function() Snacks.picker.grep() end, desc = "Live Grep" },
                 { "<leader>fb", function() Snacks.picker.buffers() end, desc = "Buffers" },
                 { "<leader>fr", function() Snacks.picker.recent() end, desc = "Recent" },
-                { "<leader>fp", function() Snacks.picker.projects() end, desc = "Projects" },
+                { "<leader>fg", function() Snacks.picker.grep() end, desc = "Live Grep" },
+
+                -- Buffer navigation
                 { "<leader>fl", function() Snacks.picker.lines() end, desc = "Buffer Lines" },
+                { "<leader>ss", function() Snacks.picker.lsp_symbols() end, desc = "Document Symbols" },
+                { "<leader>sr", function() Snacks.picker.lsp_references() end, desc = "References" },
+                { "<leader>sd", function() Snacks.picker.diagnostics() end, desc = "Diagnostics" },
+                { "<leader>.", function() Snacks.scratch() end, desc = "Scratch Buffer" },
+
+                -- Git
+                { "<leader>gg", function() Snacks.lazygit() end, desc = "LazyGit" },
+                { "<leader>gs", function() Snacks.picker.git_status() end, desc = "Git Status" },
+                { "<leader>gl", function() Snacks.picker.git_log() end, desc = "Git Log" },
             },
         },
         {
