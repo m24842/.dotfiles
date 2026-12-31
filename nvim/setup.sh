@@ -14,8 +14,9 @@ install_mac_nvim() {
     fi
 
     brew update
-    brew install neovim git gh ripgrep fd nvm node npm gcc llvm
+    brew install neovim git lazygit gh ripgrep fd nvm node npm gcc llvm
 
+    # NVM
     export NVM_DIR="$HOME/.nvm"
     [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"
 
@@ -27,14 +28,21 @@ install_linux_nvim() {
     
     if command -v apt-get &>/dev/null; then
         sudo apt-get update -y
-        sudo apt-get install -y xclip git gh build-essential ripgrep fd-find nodejs llvm
+        sudo apt-get install -y xclip git lazygit gh build-essential ripgrep fd-find nodejs llvm
         sudo snap install nvim
     elif command -v pacman &>/dev/null; then
-        sudo pacman -Sy --needed --noconfirm xclip neovim git gh base-devel ripgrep fd nodejs llvm
+        sudo pacman -Sy --needed --noconfirm xclip neovim git lazygit gh base-devel ripgrep fd nodejs llvm
     else
         error "Unsupported Linux package manager."
     fi
 
+    # LazyGit fallback
+    if ! command -v lazygit &>/dev/null; then
+        info "Installing LazyGit..."
+        curl -fsSL https://raw.githubusercontent.com/jesseduffield/lazygit/HEAD/install.sh | sh
+    fi
+
+    # NVM
     if [ -d "$HOME/.nvm" ]; then
         export NVM_DIR="$HOME/.nvm"
     elif [ -d "$HOME/.config/nvm" ]; then
