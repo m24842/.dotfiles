@@ -209,6 +209,7 @@ require("lazy").setup({
                 { "<leader>fl", function() Snacks.picker.lines() end, desc = "Buffer Lines" },
                 { "<leader>ss", function() Snacks.picker.lsp_symbols() end, desc = "Document Symbols" },
                 { "<leader>sr", function() Snacks.picker.lsp_references() end, desc = "References" },
+                { "<leader>st", function() Snacks.picker.treesitter() end, desc = "Treesitter Symbols" },
                 { "<leader>sd", function() Snacks.picker.diagnostics() end, desc = "Diagnostics" },
                 { "<leader>.", function() Snacks.scratch() end, desc = "Scratch Buffer" },
 
