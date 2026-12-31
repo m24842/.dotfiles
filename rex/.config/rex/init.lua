@@ -1,7 +1,8 @@
 -- Config reload
 rex.bind("cmd+alt+r", "client.config.reload")
 
--- Session rename
+-- Session management
+rex.bind("cmd+shift+backspace", "session.close")
 rex.bind("cmd+shift+r", "session.rename")
 
 -- Session navigation

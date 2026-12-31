@@ -55,6 +55,10 @@ end, { desc = "Go to next tab" })
 vim.keymap.set("n", "<leader>tp", function()
     vim.cmd("tabprevious " .. vim.v.count1)
 end, { desc = "Go to previous tab" })
+vim.keymap.set("n", "<A-Up>", ":m .-2<CR>==", { desc = "Move line up" })
+vim.keymap.set("n", "<A-Down>", ":m .+1<CR>==", { desc = "Move line down" })
+vim.keymap.set("v", "<A-Up>", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
+vim.keymap.set("v", "<A-Down>", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
 
 -- Terminal keymaps
 vim.keymap.set("t", "<D-k>", [[<C-l>]], { noremap = true, silent = true, desc = "Clear terminal" })
