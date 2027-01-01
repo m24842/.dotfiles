@@ -4,8 +4,11 @@
     "name": "rosepine"
   },
   "plugins": [
-
+    "github:m24842/oc_image"
   ],
+  "experimental": {
+    "compaction_fold": true
+  },
   "session": {
     "permissions": "prompt",
     "sidebar": "hide",
